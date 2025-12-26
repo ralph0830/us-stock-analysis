@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>US Stock Market Analysis Dashboard</title>
+
+    <!-- Lightweight Charts (TradingView) -->
+    <script src="https://unpkg.com/lightweight-charts@4.1.0/dist/lightweight-charts.standalone.production.js"></script>
+
+    <!-- Apache ECharts -->
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #e4e4e7;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 0;
+            border-bottom: 1px solid #333;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            background: linear-gradient(90deg, #00d9ff, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #888;
+            font-size: 1.1em;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .language-toggle button {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid #444;
+            color: #e4e4e7;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .language-toggle button:hover,
+        .language-toggle button.active {
+            background: rgba(0, 217, 255, 0.2);
+            border-color: #00d9ff;
+        }
+
+        .refresh-btn {
+            background: linear-gradient(90deg, #00d9ff, #00ff88);
+            border: none;
+            color: #1a1a2e;
+            padding: 10px 24px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .refresh-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Market Indices Grid */
+        .indices-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .index-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+
+        .index-card:hover {
+            transform: translateY(-5px);
+            border-color: #00d9ff;
+        }
+
+        .index-name {
+            font-size: 0.9em;
+            color: #888;
+            margin-bottom: 8px;
+        }
+
+        .index-value {
+            font-size: 1.8em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .index-change {
+            font-size: 0.9em;
+        }
+
+        .index-change.positive {
+            color: #00ff88;
+        }
+
+        .index-change.negative {
+            color: #ff4757;
+        }
+
+        /* Stock Picks Table */
+        .section-title {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            color: #00d9ff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 24px;
+            background: linear-gradient(180deg, #00d9ff, #00ff88);
+            border-radius: 2px;
+        }
+
+        .picks-table-container {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 12px;
+            color: #888;
+            font-weight: normal;
+            border-bottom: 1px solid #333;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .grade {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            font-weight: bold;
+        }
+
+        .grade.S { background: #ffd700; color: #1a1a2e; }
+        .grade.A { background: #00d9ff; color: #1a1a2e; }
+        .grade.B { background: #00ff88; color: #1a1a2e; }
+        .grade.C { background: #ff9f43; color: #1a1a2e; }
+        .grade.D { background: #ff6b6b; color: #fff; }
+        .grade.F { background: #777; color: #fff; }
+
+        .clickable-row {
+            cursor: pointer;
+        }
+
+        /* Chart Section */
+        .chart-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        #chart-container {
+            height: 400px;
+            margin-top: 20px;
+        }
+
+        .chart-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .period-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid #444;
+            color: #e4e4e7;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .period-btn:hover,
+        .period-btn.active {
+            background: rgba(0, 217, 255, 0.2);
+            border-color: #00d9ff;
+        }
+
+        .indicator-toggle {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .indicator-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid #444;
+            color: #e4e4e7;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.3s;
+        }
+
+        .indicator-btn.active {
+            background: rgba(0, 255, 136, 0.2);
+            border-color: #00ff88;
+        }
+
+        /* Sector Heatmap */
+        #heatmap-container {
+            height: 500px;
+            margin-top: 20px;
+        }
+
+        /* Macro Analysis Panel */
+        .macro-panel {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .macro-content {
+            line-height: 1.8;
+            color: #ccc;
+            white-space: pre-wrap;
+        }
+
+        /* Final Report */
+        .report-panel {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .report-content {
+            line-height: 1.8;
+            color: #ccc;
+            white-space: pre-wrap;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        /* Loading Spinner */
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #888;
+        }
+
+        .loading::after {
+            content: '...';
+            animation: dots 1.5s steps(4, end) infinite;
+        }
+
+        @keyframes dots {
+            0%, 20% { content: '.'; }
+            40% { content: '..'; }
+            60%, 100% { content: '...'; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .indices-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            table {
+                font-size: 0.9em;
+            }
+
+            th, td {
+                padding: 8px 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 data-i18n="title">US Stock Market Analysis</h1>
+            <p class="subtitle" data-i18n="subtitle">Smart Money Screener + AI-Powered Insights</p>
+        </header>
+
+        <div class="controls">
+            <div class="language-toggle">
+                <button id="lang-ko" class="active" onclick="setLanguage('ko')">한국어</button>
+                <button id="lang-en" onclick="setLanguage('en')">English</button>
+            </div>
+            <button class="refresh-btn" onclick="refreshAllData()" data-i18n="refresh">Refresh Data</button>
+        </div>
+
+        <!-- Market Indices -->
+        <h2 class="section-title" data-i18n="marketIndices">Market Indices</h2>
+        <div class="indices-grid" id="indices-container">
+            <div class="loading" data-i18n="loading">Loading</div>
+        </div>
+
+        <!-- Smart Money Picks -->
+        <h2 class="section-title" data-i18n="smartMoneyPicks">Smart Money Picks</h2>
+        <div class="picks-table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th data-i18n="ticker">Ticker</th>
+                        <th data-i18n="company">Company</th>
+                        <th data-i18n="grade">Grade</th>
+                        <th data-i18n="score">Score</th>
+                        <th data-i18n="price">Price</th>
+                        <th data-i18n="volume">Volume</th>
+                        <th data-i18n="technical">Technical</th>
+                        <th data-i18n="fundamental">Fundamental</th>
+                    </tr>
+                </thead>
+                <tbody id="picks-table-body">
+                    <tr>
+                        <td colspan="8" class="loading" data-i18n="loading">Loading</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Stock Chart -->
+        <h2 class="section-title" data-i18n="stockChart">Stock Chart</h2>
+        <div class="chart-section">
+            <div class="chart-controls">
+                <div>
+                    <button class="period-btn" onclick="setChartPeriod('1mo')">1M</button>
+                    <button class="period-btn" onclick="setChartPeriod('3mo')">3M</button>
+                    <button class="period-btn active" onclick="setChartPeriod('6mo')">6M</button>
+                    <button class="period-btn" onclick="setChartPeriod('1y')">1Y</button>
+                    <button class="period-btn" onclick="setChartPeriod('2y')">2Y</button>
+                </div>
+                <div class="indicator-toggle">
+                    <button class="indicator-btn" onclick="toggleIndicator('bb')">BB</button>
+                    <button class="indicator-btn" onclick="toggleIndicator('rsi')">RSI</button>
+                    <button class="indicator-btn" onclick="toggleIndicator('macd')">MACD</button>
+                </div>
+            </div>
+            <div id="chart-container"></div>
+        </div>
+
+        <!-- Sector Heatmap -->
+        <h2 class="section-title" data-i18n="sectorHeatmap">Sector Heatmap</h2>
+        <div class="chart-section">
+            <div id="heatmap-container"></div>
+        </div>
+
+        <!-- Macro Analysis -->
+        <h2 class="section-title" data-i18n="macroAnalysis">Macro Analysis</h2>
+        <div class="macro-panel">
+            <div id="macro-content" class="macro-content">
+                <div class="loading" data-i18n="loading">Loading</div>
+            </div>
+        </div>
+
+        <!-- Final Report -->
+        <h2 class="section-title" data-i18n="finalReport">Final Investment Report</h2>
+        <div class="report-panel">
+            <div id="report-content" class="report-content">
+                <div class="loading" data-i18n="loading">Loading</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // GLOBAL STATE
+        // ============================================================
+        let currentLang = 'ko';
+        let selectedTicker = null;
+        let selectedPeriod = '6mo';
+        let activeIndicators = { bb: false, rsi: false, macd: false };
+        let chart = null;
+        let candleSeries = null;
+        let volumeSeries = null;
+        let bbSeries = null;
+
+        // ============================================================
+        // I18N TRANSLATIONS
+        // ============================================================
+        const translations = {
+            ko: {
+                title: '미국 주식 시장 분석 대시보드',
+                subtitle: 'Smart Money Screener + AI 기반 인사이트',
+                refresh: '데이터 새로고침',
+                marketIndices: '시장 지수',
+                smartMoneyPicks: 'Smart Money 종목',
+                ticker: '티커',
+                company: '회사명',
+                grade: '등급',
+                score: '점수',
+                price: '현재가',
+                volume: '거래량',
+                technical: '기술적',
+                fundamental: '펀더멘털',
+                stockChart: '주가 차트',
+                sectorHeatmap: '섹터 히트맵',
+                macroAnalysis: '매크로 분석',
+                finalReport: '최종 투자 리포트',
+                loading: '로딩 중'
+            },
+            en: {
+                title: 'US Stock Market Analysis Dashboard',
+                subtitle: 'Smart Money Screener + AI-Powered Insights',
+                refresh: 'Refresh Data',
+                marketIndices: 'Market Indices',
+                smartMoneyPicks: 'Smart Money Picks',
+                ticker: 'Ticker',
+                company: 'Company',
+                grade: 'Grade',
+                score: 'Score',
+                price: 'Price',
+                volume: 'Volume',
+                technical: 'Technical',
+                fundamental: 'Fundamental',
+                stockChart: 'Stock Chart',
+                sectorHeatmap: 'Sector Heatmap',
+                macroAnalysis: 'Macro Analysis',
+                finalReport: 'Final Investment Report',
+                loading: 'Loading'
+            }
+        };
+
+        // ============================================================
+        // LANGUAGE
+        // ============================================================
+        function setLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('language', lang);
+
+            // Update UI
+            document.getElementById('lang-ko').classList.toggle('active', lang === 'ko');
+            document.getElementById('lang-en').classList.toggle('active', lang === 'en');
+
+            // Update translations
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+
+            // Refresh data
+            refreshAllData();
+        }
+
+        // ============================================================
+        // API CALLS
+        // ============================================================
+        async function fetchAPI(endpoint, options = {}) {
+            try {
+                const response = await fetch(endpoint, options);
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                return await response.json();
+            } catch (error) {
+                console.error(`API Error (${endpoint}):`, error);
+                return null;
+            }
+        }
+
+        // ============================================================
+        // MARKET INDICES
+        // ============================================================
+        async function loadMarketIndices() {
+            const container = document.getElementById('indices-container');
+
+            const macroData = await fetchAPI('/api/us/macro-analysis?lang=' + currentLang);
+            if (!macroData || !macroData.indicators) {
+                container.innerHTML = '<div class="loading" data-i18n="loading">Loading</div>';
+                return;
+            }
+
+            const indicators = macroData.indicators;
+            const indices = ['^GSPC', '^DJI', '^IXIC', '^VIX'];
+            const indexNames = {
+                '^GSPC': 'S&P 500',
+                '^DJI': '다우존스',
+                '^IXIC': '나스닥',
+                '^VIX': 'VIX'
+            };
+
+            let html = '';
+            indices.forEach(ticker => {
+                if (indicators[ticker]) {
+                    const data = indicators[ticker];
+                    const changeClass = data.change >= 0 ? 'positive' : 'negative';
+                    const changeSign = data.change >= 0 ? '+' : '';
+
+                    html += `
+                        <div class="index-card">
+                            <div class="index-name">${indexNames[ticker] || ticker}</div>
+                            <div class="index-value">${data.current}</div>
+                            <div class="index-change ${changeClass}">${changeSign}${data.change}%</div>
+                        </div>
+                    `;
+                }
+            });
+
+            container.innerHTML = html;
+        }
+
+        // ============================================================
+        // SMART MONEY PICKS
+        // ============================================================
+        async function loadSmartMoneyPicks() {
+            const tbody = document.getElementById('picks-table-body');
+            const data = await fetchAPI('/api/us/smart-money?top=20');
+
+            if (!data || !data.picks) {
+                tbody.innerHTML = '<tr><td colspan="8" class="loading" data-i18n="loading">Loading</td></tr>';
+                return;
+            }
+
+            let html = '';
+            data.picks.forEach((pick, index) => {
+                const gradeClass = pick.grade.charAt(0);
+                html += `
+                    <tr class="clickable-row" onclick="selectStock('${pick.ticker}')">
+                        <td><strong>${pick.ticker}</strong></td>
+                        <td>${pick.name || '-'}</td>
+                        <td><span class="grade ${gradeClass}">${pick.grade}</span></td>
+                        <td>${pick.composite_score.toFixed(1)}</td>
+                        <td>$${pick.current_price.toFixed(2)}</td>
+                        <td>${pick.volume_score.toFixed(1)}</td>
+                        <td>${pick.technical_score.toFixed(1)}</td>
+                        <td>${pick.fundamental_score.toFixed(1)}</td>
+                    </tr>
+                `;
+            });
+
+            tbody.innerHTML = html;
+        }
+
+        // ============================================================
+        // STOCK CHART
+        // ============================================================
+        function initChart() {
+            const container = document.getElementById('chart-container');
+            container.innerHTML = '';
+
+            chart = LightweightCharts.createChart(container, {
+                layout: {
+                    background: { color: '#1a1a2e' },
+                    textColor: '#e4e4e7',
+                },
+                grid: {
+                    vertLines: { color: 'rgba(255, 255, 255, 0.05)' },
+                    horzLines: { color: 'rgba(255, 255, 255, 0.05)' },
+                },
+                timeScale: {
+                    borderColor: 'rgba(255, 255, 255, 0.1)',
+                },
+                rightPriceScale: {
+                    borderColor: 'rgba(255, 255, 255, 0.1)',
+                },
+            });
+
+            candleSeries = chart.addCandlestickSeries({
+                upColor: '#00ff88',
+                downColor: '#ff4757',
+                borderUpColor: '#00ff88',
+                borderDownColor: '#ff4757',
+                wickUpColor: '#00ff88',
+                wickDownColor: '#ff4757',
+            });
+
+            volumeSeries = chart.addHistogramSeries({
+                color: '#00d9ff',
+                priceFormat: {
+                    type: 'volume',
+                },
+                priceScaleId: '',
+                scaleMargins: {
+                    top: 0.8,
+                    bottom: 0,
+                },
+            });
+        }
+
+        async function selectStock(ticker) {
+            selectedTicker = ticker;
+            await loadStockChart(ticker);
+        }
+
+        async function loadStockChart(ticker) {
+            if (!chart) {
+                initChart();
+            }
+
+            const data = await fetchAPI(`/api/us/stock-chart/${ticker}?period=${selectedPeriod}`);
+            if (!data || !data.data) {
+                return;
+            }
+
+            const candleData = data.data.map(d => ({
+                time: d.date,
+                open: d.open,
+                high: d.high,
+                low: d.low,
+                close: d.close
+            }));
+
+            candleSeries.setData(candleData);
+            chart.timeScale().fitContent();
+
+            // Technical indicators
+            if (activeIndicators.bb) {
+                loadBollingerBands(ticker);
+            }
+        }
+
+        function setChartPeriod(period) {
+            selectedPeriod = period;
+            localStorage.setItem('chartPeriod', period);
+
+            // Update button states
+            document.querySelectorAll('.period-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent.toLowerCase().includes(period.replace('mo', 'M').replace('y', 'Y'))) {
+                    btn.classList.add('active');
+                }
+            });
+
+            if (selectedTicker) {
+                loadStockChart(selectedTicker);
+            }
+        }
+
+        async function loadBollingerBands(ticker) {
+            const data = await fetchAPI(`/api/us/technical-indicators/${ticker}`);
+            if (!data || !data.indicators) {
+                return;
+            }
+
+            // BB overlay implementation would go here
+            // For now, we'll just log the data
+            console.log('Bollinger Bands:', data.indicators.bollinger_bands);
+        }
+
+        function toggleIndicator(indicator) {
+            activeIndicators[indicator] = !activeIndicators[indicator];
+
+            const btn = event.target;
+            btn.classList.toggle('active', activeIndicators[indicator]);
+
+            if (selectedTicker) {
+                loadStockChart(selectedTicker);
+            }
+        }
+
+        // ============================================================
+        // SECTOR HEATMAP
+        // ============================================================
+        async function loadSectorHeatmap() {
+            const container = document.getElementById('heatmap-container');
+            const data = await fetchAPI('/api/us/sector-heatmap');
+
+            if (!data || !data.sectors) {
+                return;
+            }
+
+            const chartDom = container;
+            const myChart = echarts.init(chartDom);
+
+            const sectors = data.sectors.map(s => ({
+                name: s.name,
+                value: Math.abs(s.change),
+                change: s.change,
+                itemStyle: {
+                    color: s.change >= 0 ? '#00ff88' : '#ff4757'
+                }
+            }));
+
+            const option = {
+                tooltip: {
+                    formatter: params => {
+                        return `${params.name}<br/>${params.data.change.toFixed(2)}%`;
+                    }
+                },
+                series: [{
+                    type: 'treemap',
+                    data: sectors,
+                    label: {
+                        show: true,
+                        formatter: '{b}',
+                        color: '#fff'
+                    }
+                }]
+            };
+
+            myChart.setOption(option);
+        }
+
+        // ============================================================
+        // MACRO ANALYSIS
+        // ============================================================
+        async function loadMacroAnalysis() {
+            const container = document.getElementById('macro-content');
+            const data = await fetchAPI(`/api/us/macro-analysis?lang=${currentLang}`);
+
+            if (!data || !data.analysis) {
+                container.innerHTML = '<div class="loading" data-i18n="loading">Loading</div>';
+                return;
+            }
+
+            container.textContent = data.analysis;
+        }
+
+        // ============================================================
+        // FINAL REPORT
+        // ============================================================
+        async function loadFinalReport() {
+            const container = document.getElementById('report-content');
+            const data = await fetchAPI(`/api/us/final-report?lang=${currentLang}`);
+
+            if (!data || !data.report) {
+                container.innerHTML = '<div class="loading" data-i18n="loading">Loading</div>';
+                return;
+            }
+
+            container.textContent = data.report;
+        }
+
+        // ============================================================
+        // REFRESH ALL
+        // ============================================================
+        async function refreshAllData() {
+            await Promise.all([
+                loadMarketIndices(),
+                loadSmartMoneyPicks(),
+                loadSectorHeatmap(),
+                loadMacroAnalysis(),
+                loadFinalReport()
+            ]);
+        }
+
+        // ============================================================
+        // INITIALIZATION
+        // ============================================================
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Load saved language
+            const savedLang = localStorage.getItem('language');
+            if (savedLang) {
+                setLanguage(savedLang);
+            }
+
+            // Load saved chart period
+            const savedPeriod = localStorage.getItem('chartPeriod');
+            if (savedPeriod) {
+                selectedPeriod = savedPeriod;
+            }
+
+            // Initialize
+            await refreshAllData();
+
+            // Select first stock by default
+            const picksData = await fetchAPI('/api/us/smart-money?top=1');
+            if (picksData && picksData.picks && picksData.picks.length > 0) {
+                selectStock(picksData.picks[0].ticker);
+            }
+
+            // Real-time price updates (30 seconds)
+            setInterval(async () => {
+                if (selectedTicker) {
+                    const pricesData = await fetchAPI('/api/us/realtime-prices', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ tickers: [selectedTicker] })
+                    });
+
+                    if (pricesData && pricesData.prices && pricesData.prices[selectedTicker]) {
+                        const price = pricesData.prices[selectedTicker];
+                        console.log(`Real-time update: ${selectedTicker} = $${price.price}`);
+                        // Flash effect could be added here
+                    }
+                }
+            }, 30000);
+        });
+    </script>
+</body>
+</html>

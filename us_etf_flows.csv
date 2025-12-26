@@ -1,0 +1,25 @@
+ticker,name,category,flow_score,current_price,change_1d,change_5d,change_20d,avg_volume_20d
+SPY,SPDR S&P 500,Broad Market,47.7,690.38,0.35,2.36,1.87,77590100
+QQQ,Invesco QQQ (Nasdaq),Broad Market,33.64,623.93,0.29,2.57,1.7,49820770
+IWM,iShares Russell 2000,Broad Market,41.19,252.71,0.25,1.61,2.53,36321690
+DIA,SPDR Dow Jones,Broad Market,39.46,487.01,0.57,1.57,2.89,4966880
+XLK,Technology Select Sector,Sector,41.32,146.3,0.24,3.52,3.26,10612490
+VGT,Vanguard Information Technology,Sector,38.5,766.32,0.17,3.47,2.7,426000
+SOXX,iShares Semiconductor,Sector,50.0,306.14,0.39,4.83,5.22,5215490
+XLF,Financial Select Sector,Sector,50.0,55.73,0.54,2.54,5.62,35884440
+VFH,Vanguard Financials,Sector,82.27,136.0,0.53,2.36,5.78,631665
+XLV,Health Care Select Sector,Sector,22.45,155.8,0.52,1.66,-1.24,11349015
+VHT,Vanguard Health Care,Sector,41.75,290.45,0.49,1.88,-1.23,260985
+XLY,Consumer Discretionary,Sector,47.69,122.59,0.34,0.4,4.54,8615900
+XLP,Consumer Staples,Sector,35.71,78.12,0.79,-0.56,-0.21,13268775
+XLE,Energy Select Sector,Sector,40.14,44.37,-0.29,1.4,0.24,27707565
+VDE,Vanguard Energy,Sector,75.09,124.97,-0.34,1.51,0.04,535390
+XLI,Industrial Select Sector,Sector,42.14,157.5,0.32,2.27,3.43,8638525
+XLB,Materials Select Sector,Sector,43.36,45.84,0.2,2.01,3.67,9816910
+XLRE,Real Estate Select Sector,Sector,26.03,40.44,0.65,0.99,-1.42,6857850
+XLU,Utilities Select Sector,Sector,8.8,42.81,0.45,-0.11,-4.14,18393560
+XLC,Communication Services,Sector,56.31,118.09,0.6,1.72,3.51,5185435
+IWF,iShares Russell 1000 Growth,Style,81.04,480.47,0.24,2.83,1.34,1827350
+IWD,iShares Russell 1000 Value,Style,66.27,212.55,0.44,1.67,2.44,4336465
+EFA,iShares MSCI EAFE,International,84.62,96.41,0.12,1.68,3.46,18917670
+EEM,iShares MSCI Emerging Markets,International,41.69,54.42,0.2,2.29,1.77,24089080

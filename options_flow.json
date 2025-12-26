@@ -1,0 +1,75 @@
+{
+  "timestamp": "2025-12-26T17:06:00.016464",
+  "options_flow": [
+    {
+      "ticker": "AAPL",
+      "put_call_ratio": 0.28,
+      "call_volume": 215738,
+      "put_volume": 61018,
+      "expiration": "2025-12-26"
+    },
+    {
+      "ticker": "MSFT",
+      "put_call_ratio": 0.45,
+      "call_volume": 35880,
+      "put_volume": 16170,
+      "expiration": "2025-12-26"
+    },
+    {
+      "ticker": "NVDA",
+      "put_call_ratio": 0.6,
+      "call_volume": 380900,
+      "put_volume": 228724,
+      "expiration": "2025-12-26"
+    },
+    {
+      "ticker": "GOOGL",
+      "put_call_ratio": 0.44,
+      "call_volume": 48812,
+      "put_volume": 21609,
+      "expiration": "2025-12-26"
+    },
+    {
+      "ticker": "AMZN",
+      "put_call_ratio": 0.38,
+      "call_volume": 73441,
+      "put_volume": 28212,
+      "expiration": "2025-12-26"
+    },
+    {
+      "ticker": "META",
+      "put_call_ratio": 0.32,
+      "call_volume": 90168,
+      "put_volume": 29019,
+      "expiration": "2025-12-26"
+    },
+    {
+      "ticker": "TSLA",
+      "put_call_ratio": 0.62,
+      "call_volume": 692406,
+      "put_volume": 426386,
+      "expiration": "2025-12-26"
+    },
+    {
+      "ticker": "BRK-B",
+      "put_call_ratio": 0.34,
+      "call_volume": 3114,
+      "put_volume": 1063,
+      "expiration": "2025-12-26"
+    },
+    {
+      "ticker": "JPM",
+      "put_call_ratio": 0.99,
+      "call_volume": 8206,
+      "put_volume": 8114,
+      "expiration": "2025-12-26"
+    },
+    {
+      "ticker": "V",
+      "put_call_ratio": 0.68,
+      "call_volume": 1369,
+      "put_volume": 926,
+      "expiration": "2025-12-26"
+    }
+  ]
+}

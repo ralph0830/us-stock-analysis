@@ -1,0 +1,112 @@
+{
+  "timestamp": "2025-12-26T17:41:04.739185",
+  "total_events": 13,
+  "events": [
+    {
+      "date": "2025-12-26",
+      "time": "10:00 AM (EST)",
+      "event": "내구재 주문 (예비치) (11월)",
+      "importance": "medium",
+      "expected": "N/A",
+      "previous": "N/A"
+    },
+    {
+      "date": "2025-12-26",
+      "time": "10:00 AM (EST)",
+      "event": "미시간대 소비자심리지수 (최종) (12월)",
+      "importance": "medium",
+      "expected": "N/A",
+      "previous": "N/A"
+    },
+    {
+      "date": "2025-12-30",
+      "time": "10:00 AM (EST)",
+      "event": "신규주택판매 (11월)",
+      "importance": "medium",
+      "expected": "N/A",
+      "previous": "N/A"
+    },
+    {
+      "date": "2025-12-30",
+      "time": "10:00 AM (EST)",
+      "event": "잠정 주택 판매 (11월)",
+      "importance": "medium",
+      "expected": "N/A",
+      "previous": "N/A"
+    },
+    {
+      "date": "2025-12-31",
+      "time": "10:00 AM (EST)",
+      "event": "컨퍼런스보드 소비자신뢰지수 (12월)",
+      "importance": "medium",
+      "expected": "N/A",
+      "previous": "N/A"
+    },
+    {
+      "date": "2025-12-31",
+      "time": "02:00 PM (EST)",
+      "event": "연준 FOMC 의사록 발표 (12월 FOMC 회의분)",
+      "importance": "high",
+      "expected": "N/A",
+      "previous": "N/A"
+    },
+    {
+      "date": "2026-01-01",
+      "time": "N/A",
+      "event": "신년 (공휴일)",
+      "importance": "low",
+      "expected": "N/A",
+      "previous": "N/A"
+    },
+    {
+      "date": "2026-01-02",
+      "time": "08:30 AM (EST)",
+      "event": "비농업 고용변화 (12월)",
+      "importance": "high",
+      "expected": "N/A",
+      "previous": "N/A"
+    },
+    {
+      "date": "2026-01-02",
+      "time": "08:30 AM (EST)",
+      "event": "실업률 (12월)",
+      "importance": "high",
+      "expected": "N/A",
+      "previous": "N/A"
+    },
+    {
+      "date": "2026-01-02",
+      "time": "08:30 AM (EST)",
+      "event": "평균 시간당 임금 (12월)",
+      "importance": "high",
+      "expected": "N/A",
+      "previous": "N/A"
+    },
+    {
+      "date": "2026-01-02",
+      "time": "08:30 AM (EST)",
+      "event": "신규 실업수당 청구건수 (12월 27일 마감 주)",
+      "importance": "medium",
+      "expected": "N/A",
+      "previous": "N/A"
+    },
+    {
+      "date": "2026-01-02",
+      "time": "09:45 AM (EST)",
+      "event": "S&P 글로벌 제조업 PMI (최종) (12월)",
+      "importance": "medium",
+      "expected": "N/A",
+      "previous": "N/A"
+    },
+    {
+      "date": "2026-01-02",
+      "time": "10:00 AM (EST)",
+      "event": "ISM 제조업 PMI (12월)",
+      "importance": "high",
+      "expected": "N/A",
+      "previous": "N/A"
+    }
+  ],
+  "impact_analysis_ko": "## 미국 주식 시장 영향 분석\n\n### 1. 시장 영향\n이 지표들은 11월과 12월 미국 경제의 건전성을 평가합니다. 내구재 주문은 기업 투자와 제조업 활동을, 주택 지표는 주택 시장의 활력과 소비자의 구매력을, 그리고 소비자 심리 지수들은 미래 지출 의향과 전반적인 경제 전망을 반영합니다. 예상보다 강한 지표는 경기 연착륙 기대를 높이지만, 동시에 인플레이션 우려를 재점화하여 연준의 긴축 기조 유지 가능성을 높여 시장에 부담을 줄 수 있습니다. 반면 약한 지표는 경기 둔화 우려를 심화시켜 시장 변동성을 유발할 것입니다.\n\n### 2. 투자 전략\n투자자들은 지표 발표 시점의 단기 변동성에 과도하게 반응하기보다, 장기적인 경제 추세와 기업 펀더멘털에 집중해야 합니다. 각 지표의 예상치 대비 결과에 따라 주택, 소매, 산업재 등 관련 섹터의 단기적 흐름 변화가 발생할 수 있으므로, 해당 섹터에 대한 포트폴리오 비중을 점검하는 것이 좋습니다. 급격한 움직임보다는 신중한 접근이 요구됩니다.\n\n### 3. 주요 관심사\n가장 중요하게 지켜볼 것은 연말을 지나 연초로 향하는 소비자와 기업 활동의 지속 가능성입니다. 특히 소비자 심리 지표가 연말 소비 동향과 새해 경제 전망에 미칠 영향이 큽니다. 이들 지표는 연준의 통화 정책 결정에 간접적인 영향을 미치므로, 시장은 데이터를 통해 경제가 연착륙할지 혹은 침체로 향할지, 그리고 연준의 다음 행보를 가늠하려 할 것입니다.",
+  "impact_analysis_en": "Here's an analysis of the upcoming economic indicator releases and their potential impact on the US stock market:\n\n## Analysis\n\n### 1. Market Impact\n\nThe scheduled releases at the end of December 2025 primarily focus on consumer sentiment, housing market activity, and manufacturing, offering a comprehensive look at the health and direction of the US economy heading into the new year.\n\nOn December 26th, **Durable Goods Orders (Preliminary) for November** will provide insights into business investment and manufacturing activity. Stronger-than-expected orders, especially in non-defense capital goods excluding aircraft, would signal robust business confidence and investment, often boosting industrials and technology sectors, and overall market sentiment. Conversely, a weaker reading could indicate a slowdown in manufacturing and capital expenditure, potentially weighing on market expectations for corporate earnings and economic growth. Also on the 26th, the **Michigan Consumer Sentiment Index (Final) for December** will gauge consumer confidence. A higher-than-expected reading suggests optimism about economic conditions and personal finances, which can translate into increased consumer spending, a significant driver of the US economy. This would generally be positive for consumer discretionary and retail stocks. Conversely, a decline in sentiment could signal consumer caution or pessimism, potentially dampening spending outlooks and equity performance.\n\nAs the year concludes on December 30th, **New Home Sales and Pending Home Sales for November** will shed light on the housing market's health. Stronger-than-anticipated sales figures indicate robust demand, potentially driven by stable interest rates or improving affordability, which would be positive for homebuilders, real estate, and related construction sectors. Conversely, weaker sales could suggest ongoing challenges in the housing market, such as high mortgage rates or inventory constraints, signaling a potential slowdown in economic activity. Finally, on December 31st, the **Conference Board Consumer Confidence Index for December** will provide another critical perspective on consumer sentiment. Similar to the Michigan survey, a strong reading would underscore consumer resilience and spending potential, reinforcing positive market sentiment. A weak reading, however, could heighten concerns about consumer spending, which forms the backbone of the US economy. Given the proximity to year-end, these consumer confidence figures will be crucial for setting the tone for the upcoming earnings season and 2026 economic outlooks.\n\n### 2. Investment Strategy\n\nGiven that these releases occur during the typically lower-liquidity period around the end-of-year holidays, price movements could be amplified. Investors should maintain flexibility and focus on risk management. For growth-oriented investors, stronger consumer sentiment and durable goods orders could signal opportunities in cyclical sectors like technology, consumer discretionary, and industrials, as these areas tend to benefit most from economic expansion. Conversely, if the data suggests an economic slowdown, a more defensive posture, favoring sectors like utilities, consumer staples, and healthcare, might be prudent.\n\nFurthermore, these indicators can influence expectations for monetary policy. Strong economic data might lead to speculation of a less dovish Federal Reserve (or even a hawkish one, depending on prevailing inflation), potentially impacting interest-rate-sensitive sectors such as real estate and utilities. Weak data, on the other hand, could increase hopes for future rate cuts, benefiting growth stocks and sectors that rely on borrowing. Investors should also consider individual stock exposure within sectors directly affected by these reports, such as homebuilders for housing data or retail for consumer sentiment.\n\n### 3. Key Focus\n\nThe most important indicators to watch among this schedule are the **Durable Goods Orders (Preliminary) on December 26th** and both **Consumer Sentiment indices (Michigan on Dec 26th and Conference Board on Dec 31st)**. Durable Goods provides a forward-looking glimpse into business investment and manufacturing health, which are crucial for assessing the robustness of the broader economy beyond just consumer spending.\n\nThe two consumer confidence reports are vital because consumer spending accounts for a significant portion of US GDP. A consistent message of strength or weakness across both surveys will provide a clear signal regarding the consumer's willingness and ability to spend heading into the new year, directly influencing the outlook for corporate revenues and earnings. Disparities between the two could introduce uncertainty, prompting investors to look for further corroborating evidence. Ultimately, these reports will be instrumental in shaping the overall economic narrative and market expectations for the beginning of 2026."
+}

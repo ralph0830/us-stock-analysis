@@ -1,0 +1,13 @@
+# Sample S&P 500 Tickers for Testing
+# Use these 10 tickers for integration tests
+
+AAPL
+MSFT
+NVDA
+GOOGL
+AMZN
+META
+TSLA
+BRK-B
+JPM
+V
